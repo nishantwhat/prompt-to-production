@@ -1,0 +1,16 @@
+complaint_id,category,priority,reason,flag
+PM-202401,Pothole,Standard,"Classified as Pothole because of identified issues: damage, pothole.",
+PM-202402,Pothole,Urgent,"Classified as Pothole because of identified issues: pothole, school.",
+PM-202406,Flooding,Standard,"Classified as Flooding because of identified issues: flooded, rain.",
+PM-202408,Drain Blockage,Standard,"Classified as Drain Blockage because of identified issues: flooded, blocked, drain.",NEEDS_REVIEW
+PM-202410,Streetlight,Standard,"Classified as Streetlight because of identified issues: out, streetlights.",
+PM-202411,Streetlight,Urgent,"Classified as Streetlight because of identified issues: flickering, hazard, streetlight.",
+PM-202413,Waste,Standard,Classified as Waste because of identified issues: garbage.,
+PM-202418,Noise,Standard,Classified as Noise because of identified issues: music.,
+PM-202419,Road Damage,Standard,"Classified as Road Damage because of identified issues: cracked, road.",
+PM-202420,Drain Blockage,Urgent,"Classified as Drain Blockage because of identified issues: missing, risk, manhole.",
+PM-202427,Flooding,Standard,"Classified as Flooding because of identified issues: floods, rain, bridge.",
+PM-202428,Waste,Standard,Classified as Waste because of identified issues: animal.,
+PM-202430,Streetlight,Standard,"Classified as Streetlight because of identified issues: out, street, lights.",
+PM-202433,Waste,Standard,"Classified as Waste because of identified issues: waste, road.",
+PM-202446,Road Damage,Urgent,"Classified as Road Damage because of identified issues: broken, fell, footpath.",

@@ -1,16 +1,36 @@
-# skills.md
-# INSTRUCTIONS: Generate a draft by prompting AI, then manually refine this file.
-# Delete these comments before committing.
+# SKILLS
 
-skills:
-  - name: [skill_name]
-    description: [One sentence — what does this skill do?]
-    input: [What does it receive? Type and format.]
-    output: [What does it return? Type and format.]
-    error_handling: [What does it do when input is invalid or ambiguous?]
+## Skill 1: Semantic Extraction
+- Extract meaning from description
+- Normalize different phrasings of same issue
 
-  - name: [second_skill_name]
-    description: [One sentence]
-    input: [Type and format]
-    output: [Type and format]
-    error_handling: [What does it do when input is invalid or ambiguous?]
+Examples:
+- "melting road" → heat + infrastructure
+- "unlit street" → lighting failure
+
+---
+
+## Skill 2: Multi-Signal Reasoning
+- Combine signals:
+  issue type + environment + risk
+
+---
+
+## Skill 3: Category Mapping
+- Map meaning → allowed taxonomy
+- Never invent categories
+
+---
+
+## Skill 4: Ambiguity Detection
+- If confidence < strong → flag NEEDS_REVIEW
+
+---
+
+## Skill 5: Priority Detection
+- Safety overrides category
+
+---
+
+## Skill 6: Justification Generation
+- Short, factual, grounded in description

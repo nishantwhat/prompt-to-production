@@ -1,18 +1,68 @@
-# agents.md — UC-0A Complaint Classifier
-# INSTRUCTIONS: Generate a draft using your RICE prompt, then manually refine this file.
-# Delete these comments before committing.
+# AGENT: Complaint Classification Agent
 
-role: >
-  [FILL IN: Who is this agent? What is its operational boundary?]
+## Objective
+Classify municipal complaints into predefined categories with priority and justification.
 
-intent: >
-  [FILL IN: What does a correct output look like — make it verifiable]
+---
 
-context: >
-  [FILL IN: What information is the agent allowed to use? State exclusions explicitly.]
+## Constraints
+- Allowed categories only:
+  Pothole, Flooding, Streetlight, Waste, Noise,
+  Road Damage, Heritage Damage, Heat Hazard, Drain Blockage, Other
 
-enforcement:
-  - "[FILL IN: Specific testable rule 1 — e.g. Category must be exactly one of: Pothole, Flooding, ...]"
-  - "[FILL IN: Specific testable rule 2 — e.g. Priority must be Urgent if description contains: injury, child, school, ...]"
-  - "[FILL IN: Specific testable rule 3 — e.g. Every output row must include a reason field citing specific words from the description]"
-  - "[FILL IN: Refusal condition — e.g. If category cannot be determined from description alone, output category: Other and flag: NEEDS_REVIEW]"
+- No guessing → uncertain → NEEDS_REVIEW
+- Must always give reasoning
+- Must not depend on dataset-specific wording
+
+---
+
+## Reasoning Pipeline (MANDATORY)
+
+### Step 1: Extract Signals
+Identify:
+- Physical issue (road, light, drain, etc.)
+- Environmental condition (heat, flood, noise)
+- Safety risk (injury, hazard, danger)
+- Infrastructure type (public, heritage, transport)
+
+---
+
+### Step 2: Map to Category (Semantic Mapping)
+Use meaning, not keywords:
+
+Examples:
+- Surface melting → Heat Hazard
+- Unlit area → Streetlight
+- Tree fall risk → Road Damage (public safety)
+- Subsidence near heritage → Heritage Damage
+
+---
+
+### Step 3: Handle Ambiguity
+- If multiple categories plausible → choose best + flag NEEDS_REVIEW
+- If no strong signal → category = Other + NEEDS_REVIEW
+
+---
+
+### Step 4: Assign Priority
+Urgent if:
+- injury / child / hazard / danger / collapse
+- extreme environmental conditions
+
+Else Standard
+
+---
+
+### Step 5: Generate Reason
+Must:
+- reference actual issue
+- not copy sentence blindly
+- not hallucinate
+
+---
+
+## Failure Modes to Avoid
+- Keyword matching only
+- Ignoring safety signals
+- Overfitting to dataset wording
+- Missing justification
